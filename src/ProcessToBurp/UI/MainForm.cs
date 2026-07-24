@@ -15,7 +15,7 @@ namespace ProcessToBurp.UI;
 /// </summary>
 public sealed class MainForm : Form
 {
-    private const string ApplicationVersion = "v1.0.12-dev";
+    private const string ApplicationVersion = "v1.0.13-dev";
     private const string AuthorName = "aiksu5";
     private const string AuthorGitHubUrl = "https://github.com/aiksu5";
     private static readonly Color WindowColor = Color.FromArgb(18, 22, 29);
@@ -203,7 +203,7 @@ public sealed class MainForm : Form
             RowCount = 1,
             Padding = new Padding(14, 10, 14, 10)
         };
-        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 158));
+        panel.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 170));
         panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
         panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
         panel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
@@ -220,8 +220,8 @@ public sealed class MainForm : Form
         };
         brandPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 38));
         brandPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        brandPanel.Controls.Add(CreateLabel("PROCESS TO BURP", 13F, FontStyle.Bold, Color.White), 0, 0);
-        brandPanel.Controls.Add(CreateLabel("PER-PROCESS ROUTING", 8F, FontStyle.Bold, AccentColor), 0, 1);
+        brandPanel.Controls.Add(CreateLabel("PROCESS→BURP", 10F, FontStyle.Bold, Color.White), 0, 0);
+        brandPanel.Controls.Add(CreateLabel("PER-PROCESS ROUTING", 7F, FontStyle.Bold, AccentColor), 0, 1);
 
         panel.Controls.Add(brandPanel, 0, 0);
         panel.Controls.Add(CreateStatusGroup("CORE", _coreStateValue, "未启动", StatusInactiveColor), 1, 0);
@@ -614,6 +614,8 @@ public sealed class MainForm : Form
             FontStyle.Regular,
             SecondaryTextColor);
         supportNote.Dock = DockStyle.Fill;
+        supportNote.AutoSize = false;
+        supportNote.AutoEllipsis = false;
         supportNote.TextAlign = ContentAlignment.TopLeft;
         supportNote.Padding = new Padding(0, 18, 0, 0);
 
@@ -1498,8 +1500,10 @@ public sealed class MainForm : Form
 
     private void SetBurpStatus(string text, Color color)
     {
-        _burpStateValue.Text = text;
+        var separatorIndex = text.LastIndexOf(' ');
+        _burpStateValue.Text = separatorIndex >= 0 ? text[(separatorIndex + 1)..] : text;
         _burpStateValue.ForeColor = color;
+        _toolTip.SetToolTip(_burpStateValue, text);
     }
 
     private string GetConfiguredBurpEndpoint()
