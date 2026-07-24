@@ -1,0 +1,8 @@
+{
+  "version": "v1.19.29",
+  "architecture": "windows-amd64",
+  "fileName": "mihomo.exe",
+  "sha256": "82CD796A23492F43A71C1EC27E4E5E0B3D58932014DA5A36E79ED9B11FEE8162",
+  "license": "GPL-3.0-only",
+  "bundledAt": "2026-07-24T00:00:00Z"
+}

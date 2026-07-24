@@ -1,0 +1,7 @@
+[Bb]in/
+[Oo]bj/
+artifacts/
+.work-mihomo-v1.19.29/
+.vs/
+*.user
+*.suo
